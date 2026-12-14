@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or reference this analytic manuscript or its exact rational verification certificates, please cite this repository."
+type: software
+title: "Constrained Right Inverse and Spectral Gap for Ordered Double Collisions on Flat Magnetic Tori (v10.25)"
+version: "10.25.0"
+date-released: "2026-12-14"
+authors:
+  - alias: "spqlife"
+repository-code: "https://github.com/spqlife/laughlin-double-collision-gap"
+license: "Apache-2.0"
+keywords:
+  - mathematical physics
+  - Laughlin state
+  - lowest Landau level
+  - spectral gap
+  - double collision
+  - computer-assisted proof
+  - exact rational arithmetic
+  - magnetic torus

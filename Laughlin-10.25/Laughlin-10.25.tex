@@ -1,0 +1,1096 @@
+% !TeX program = xelatex
+% Compile twice with XeLaTeX. Text fonts: Noto Serif CJK SC, Noto Sans CJK SC, DejaVu Sans Mono.
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=23.5mm,bottom=23mm,headheight=15pt,headsep=11pt,footskip=27pt]{geometry}
+\usepackage{type1cm}
+\usepackage{fontspec,amsmath,amssymb,booktabs,fancyhdr,xcolor,array}
+\usepackage[unicode,bookmarksnumbered,colorlinks=true,linkcolor=teal]{hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=.88]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{navy}{HTML}{142F42}
+\definecolor{pine}{HTML}{006662}
+\definecolor{slate}{HTML}{496172}
+\definecolor{tint}{HTML}{EEF5F4}
+\definecolor{thin}{HTML}{ACBFBE}
+\hypersetup{pdftitle={有序双碰撞的受限逆与谱隙},pdfsubject={磁环面上的切向压缩与局部平方}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt plus 0.4pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.19}
+\newcommand{\bodyfont}{\fontsize{12.4pt}{21.6pt}\selectfont
+\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}
+\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}}
+\DeclareMathSizes{12.4}{12.6}{9}{6}
+\newcommand{\parttitle}{解析论文稿}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\sffamily\fontsize{9}{11}\selectfont\color{pine}\textbf{LAUGHLIN}\quad \textcolor{thin}{/}\quad 有序双碰撞}
+\fancyhead[R]{\sffamily\fontsize{9}{11}\selectfont\color{slate}\parttitle}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{slate}10.25\quad \textcolor{thin}{/}\quad 解析研究稿\qquad 2026 年 12 月}
+\fancyfoot[R]{\sffamily\fontsize{10}{11}\selectfont\color{pine}\thepage\quad \textcolor{thin}{/}\quad \pageref{last}}
+\raggedbottom
+\newcommand{\pagepart}[3]{\clearpage\renewcommand{\parttitle}{#1}\pdfbookmark[1]{#2　#3}{sec#2}\phantomsection\label{sec#2}%
+{\sffamily\color{navy}\fontsize{18.5pt}{24pt}\selectfont\bfseries\textcolor{pine}{#2}\quad #3\par}\vspace{4pt}}
+\newcommand{\key}[1]{\par{\sffamily\bfseries\color{pine}#1}\quad}
+\newcommand{\lead}[1]{\par{\sffamily\bfseries\color{navy}#1}\quad}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{\fontsize{11pt}{17.8pt}\selectfont\color{navy}#1}}\endgroup\par}
+\newcommand{\sref}[1]{\hyperref[sec#1]{\S#1}}
+\newcommand{\tocrow}[3]{\sref{#1}--\sref{#2} & #3 & \pageref{sec#1}--\pageref{sec#2}\\}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,d\mu}
+\newcommand{\hol}{\mathrm{hol}}
+\newcommand{\Rr}{\operatorname{Re}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\II}{\mathcal I}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pd}{\partial}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\tabsize}{\fontsize{10.7}{15}\selectfont}
+\begin{document}
+\bodyfont
+\pdfbookmark[0]{有序双碰撞的受限逆与谱隙}{title}
+{\sffamily\small\color{pine}\bfseries 数学物理\quad / \quad 最低朗道能级\par}
+\vspace{6pt}
+{\sffamily\color{navy}\fontsize{24}{31}\selectfont\bfseries 有序双碰撞的受限逆与谱隙\par}
+{\sffamily\color{slate}\fontsize{14}{21}\selectfont 平坦磁环面上的切向压缩、局部平方与四体积分\par}
+\vspace{5pt}
+\lead{摘要}
+考虑玻色波函数在两组互不相交的粒子对上分别取同点值。双标签数据的延拓要求同时满足切向条件与交换对称性。我们先只施加切向条件，求出受限背景碰撞的右逆，再由给定数据的对称性恢复全部相容条件。
+
+设 $A\psi=(b_x^2\psi)_x$，$R$ 对余下粒子再作一次碰撞，$\DD=RA$。记 $T$ 为压缩到允许三点数据的切向迹。固定测试向量，在全部切向数据上配方，得到 $R P_{\ker T}R^*$ 的下界。本文在明列的物理估计下推出
+\[
+ \boxed{\quad\|\DD\psi\|^2\ge \frac1{50}\,
+   \|\psi-P_{\ker\DD}\psi\|^2.\quad}
+\]
+主要数值输入为相容单场的质量系数 $g=0.483$ 和受限背景下界 $\lambda=0.0415$。单场与双场使用同一种局部平方。四体截断在两个归一化相对坐标组成的球上完成，保留了每个齐次次数的准确积分权。
+
+\key{阅读顺序}
+\sref{03} 给出右逆，\sref{15} 说明如何从联合估计读取常数，\sref{21} 汇总局部误差。另见 \sref{28}。第二组联合平方将相对投影比例提高至 $9\%$，给出更强的条件下界 $0.02137614759$。
+\par\medskip
+{\tabsize\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+篇章 & 问题 & 页码\\\midrule
+\tocrow{01}{03}{模型、相容性与带切向条件的右逆}
+\tocrow{04}{09}{插入伴随、两个矩、周期像与角模尾项}
+\tocrow{10}{15}{局部约束、有符号二次型与切向压缩}
+\tocrow{16}{21}{正规排序、两组局部平方、球积分与总误差}
+\tocrow{22}{25}{谱窗、无界几何、等价判据与原稿关系}
+\tocrow{26}{28}{矩阵重建、证据范围与第二组联合平方}
+\bottomrule\end{tabular*}}
+\vfill
+\note{\textbf{研究稿说明}\quad 文中给出条件定理和物理输入的解析推导。有限证书可由整数和有理数重算。连续推导、场与矩阵的对应仍需独立审阅。本稿没有改动形式化工程。}
+
+
+
+\pagepart{I　像与延拓}{01}{模型、归一化与主定理}
+取正向晶格 $\Lambda=\Z\lambda_1+\Z\lambda_2$，$\operatorname{Im}(\bar\lambda_1\lambda_2)=\pi M$，基本域为 $\Omega$。下文 $M=2n+p$，$p\in\Z_{\ge0}$，$\min_{\lambda\ne0}|\lambda|\ge10$。对 $\lambda=l\lambda_1+j\lambda_2$ 取 $|\alpha|=|\beta|=1$，定义
+\[
+ \chi_\lambda(z)=\alpha^l\beta^j(-1)^{Mlj}
+       \exp\big((z\bar\lambda-\lambda\bar z)/2\big),\qquad d\mu(z)=d^2z/\pi .
+\]
+电荷 $q$ 的空间 $V_q$ 由 $F(z)=e^{-q|z|^2/2}F^{\hol}(z)$ 组成，$F^{\hol}$ 整且 $F(z+\lambda)=\chi_\lambda(z)^q F(z)$。范数在 $\Omega$ 上积分，内积对第二槽线性。若用全纯标架写系数，$\|\cdot\|_q$ 包含中心权 $e^{-q|z|^2}$。背景坐标的范数始终包括在内。
+\key{有序碰撞}
+置 $\HH_j=\operatorname{Sym}^j V_1$，$(b_z\psi)(Z)=\sqrt j\,\psi(z,Z)$，$(A_j\psi)_x=b_x^2\psi$。缺粒子时湮灭给零。写 $k=n-2$，则
+\[
+ \HH_n \xrightarrow{\,A=A_n\,}\YY=V_2\otimes\HH_k
+ \xrightarrow{\,R=I\otimes A_k\,}\WW=V_2^{\otimes2}\otimes\HH_{k-2},
+ \qquad \DD=RA .
+\]
+$S$ 交换 $\WW$ 的两个标签。$\|\DD\psi\|^2$ 等于 $\psi(x,x,z,z,Z)$ 的平方积分乘 $n(n-1)(n-2)(n-3)$。若二次型整体再除以二，下界同比减半。本文使用完整的物理入射空间。
+\key{定理 1（条件形式）}
+设 $n\ge4$。假设 \sref{02} 的单场估计 (S) 对 $j=n,k$ 成立，取 $g=0.483,\ \gamma=0.039$。再假设对每个 \sref{02} 所定义的 $G$ 均有 \sref{15} 的 (F)，且对所有 $t\in\ran R$ 成立 (J)。则
+\[
+ d\in\ran\DD\quad\Longleftrightarrow\quad
+ Sd=d,\qquad d_{x,\cdot}\in\ran A_k\ \text{对每个 }x .
+ \tag{1}
+\]
+对这样的 $d$ 存在 $\DD\psi=d$，满足 $\delta\|\psi\|^2\le\|d\|^2$，其中 $\delta=1/50$。等价地，
+\[
+ \DD^*\DD\ge\delta(I-P_{\ker\DD}).
+ \tag{2}
+\]
+\key{约定与证明}
+$\delta_2$ 表示有序算子的正谱下界，奇异值下界为 $\sqrt{\delta_2}$。$n<4$ 时双碰撞恒零。单接触 $A^*A$ 的核通常更小。
+ 
+\sref{03} 与 \sref{15} 证明条件蕴含。其余各节给出三项输入的解析论证与有限判据。$M=2n$ 的方环面从 $n=16$ 起满足最短周期条件。证明并不要求基本域是正方形。
+
+
+
+\pagepart{I　像与延拓}{02}{交换对称决定切向迹的目标空间}
+对 $u\in V_2\otimes\HH_{j-2}$ 定义原始切向迹。在全纯标架中令
+\[
+ \mathcal B_j u(a;Z)=\sqrt{(j-2)/6}\,(\pd_x-2\pd_y)
+         u^{\hol}(x;y,Z)\big|_{x=y=a} .
+\]
+它是 $(b_y u_x)^{\hol}$ 在固定中心 $(2x+y)/3$、相对变量 $\sqrt{2/3}(x-y)$ 下的一次系数。方向导数消去边界律的非齐次项。$j=2$ 时约定迹为零。称 $u$ 相容，若
+\[
+ \mathcal B_j u=0,\qquad b_z^2u_x=b_x^2u_z .
+\]
+真实的 $A_j\psi$ 相容，因为三个粒子重合时三个偏导相等，且湮灭算子可交换。
+\key{相容单场估计（S）}
+记 $Q(u)=\iint_{\Omega^2}\|b_z^2u_x\|^2\dd(x)\dd(z)$。需要在所有相容场上有
+\[
+ \|A_j^*u\|^2\ge g\|u\|^2+\gamma Q(u),\qquad g>0,\quad\gamma\ge0 .
+ \tag{S}
+\]
+从 $u$ 中减去其在 $\ran A_j$ 上的正交投影，差仍相容，且被 $A_j^*$ 消去。由 (S) 差为零。这就把相容性提升为像的充要条件。同一估计逐分量用于 $j=k$ 给出背景下界。此外，若每个 $d_{x,\cdot}$ 在 $\ran A_k$ 中，则其在正交补上的投影逐点为零，故 $d\in\ran R$。
+\key{三点数据}
+在 $V_3\otimes\HH_{k-1}$ 中取子空间 $\GG$，要求 $b_v^2G_a=0$，并要求
+\[
+ (b_zG_a)^{\hol}=\sum_{r\ge0}g_r(c)\frac{s^r}{\sqrt{r!}},
+ \quad c=(3a+z)/4,\quad s=\sqrt3(a-z)/2,\qquad g_0=g_2=0 .
+ \tag{3}
+\]
+保留 $g_1$。令 $T=P_{\GG}\mathcal B_n$。若 $SRu=Ru$，则 $\mathcal B_nu\in\GG$。为证接触条件，把 $b_v^2$ 移入导数并将 $(Ru)_{x,v}$ 换成 $(Ru)_{v,x}$，此时 $x$ 本身合并了两个粒子，方向导数因三粒子对称而消失。
+ 
+再把 $(b_wb_vu_x)^{\hol}$ 在中心 $(2x+w+v)/4$ 展成 $\sum_j C_{dj}U^{d-2j}V^{2j}$ 的齐次和，其中 $U=2x-w-v,\ V=2(w-v)$。取 $w=v$ 后交换两标签，奇次 $C_{d0}=0$。在 $w=x$ 上有 $V=2U$，方向 $(1,-2,0)$ 给 $(\dot U,\dot V)=(4,-4)$，故导数的 $d-1$ 次系数正比于 $\sum_j(d-3j)4^j C_{dj}$。$d=1,3$ 时仅剩已消失的 $C_{d0}$。因此在交换对称场上 $Tu=\mathcal B_nu$，对所有 $G\in\GG$ 有 $T^*G=\mathcal B_n^*G$。
+
+
+\pagepart{I　像与延拓}{03}{把切向条件直接放进右逆}
+记 $\II=\ran A$，$U=\ker T$，$\mathcal E=\ran R$，$P_U$ 为正交投影。由 \sref{02}，
+\[
+ \II=\{v\in U:SRv=Rv\}.
+\]
+定义 $B=R P_U R^*|_{\mathcal E}$。下面的等价把局部测试与右逆的范数直接联系起来。
+\key{引理 2（受限逆）}
+设 $\lambda>0$。则 $B\ge\lambda I_{\mathcal E}$ 等价于
+\[
+ 2\Rr\ang{Ry}{t}+\lambda\|t\|^2\le\|R^*t\|^2+\|y\|^2
+ \quad(t\in\mathcal E,\ y\in\ran T^*).
+ \tag{4}
+\]
+事实上，固定 $t$ 后，左边的交叉项减去 $\|y\|^2$，在 $\ran T^*=U^\perp$ 上的最大值为 $\|P_{U^\perp}R^*t\|^2$。从 $\|R^*t\|^2$ 扣去它，恰剩 $\ang{t}{Bt}$。此步无需 $T$ 满射。
+\key{只在最后使用交换对称}
+给定 $Sd=d\in\mathcal E$，取
+\[
+ v=P_U R^*B^{-1}d,\qquad
+ Rv=d,\quad Tv=0,\quad\|v\|^2=\ang{d}{B^{-1}d}\le\|d\|^2/\lambda .
+\]
+逆只取在 $\mathcal E$ 上。虽然 $B^{-1}d$ 未必对称，$Rv=d$ 却保证 $v\in\II$。这就证明 (1) 的充分性。必要性由湮灭交换得到。取 $C=R|_{\II}$，则 $v$ 还是 $Cv=d$ 的最小范数解，因为它正交于 $U\cap\ker R$。于是 $L=CC^*$ 在 $\ran C$ 上至少是 $\lambda I$。
+\key{保留再碰撞}
+记 $\widehat A:\HH_n\to\II$ 为缩小陪域的 $A$。由 (S)，$\widehat A\widehat A^*\ge gI_{\II}+\gamma C^*C$。在两侧同乘 $C,C^*$ 便有
+\[
+ \DD\DD^*\ge gL+\gamma L^2,\qquad
+ \boxed{\quad\delta_2\ge\lambda(g+\gamma\lambda).\quad}
+ \tag{5}
+\]
+$\ran C=\ran\DD$，正谱通过奇异值传给 $\DD^*\DD$。因此只需一次单场估计和 (4)。背景下界仍可用来提高 (4) 的系数，见 \sref{15}。
+\vfill
+\note{不应直接在全部 $\mathcal E$ 上将 $P_U$ 换成 $P_{\II}$。前者只施加切向条件，后者还施加标签对称。上面的原像构造正是连接两者的步骤。}
+
+
+
+\pagepart{II　插入与高斯积分}{04}{核、中心平移与单点占据}
+写 $\sigma_z(d)=(d\bar z-\bar d z)/2$。面积条件使连续相位复合多出的因子为 $(-1)^{M\det}$，恰由 $\chi$ 的离散因子抵消。因此 $\chi_{\lambda+\nu}(z)=\chi_\nu(z+\lambda)\chi_\lambda(z)$。奇数磁通时也须保留这个符号。
+\key{再生与核界}
+物理标架中的电荷 $q$ 再生核为
+\[
+ K_q(z,w)=q\sum_{\lambda\in\Lambda}
+ e^{q(z\overline{w+\lambda}-|z|^2/2-|w+\lambda|^2/2)}
+ \chi_\lambda(w)^q .
+ \tag{6}
+\]
+展开 $w$ 的基本域后，以 $z$ 为中心平移全纯标架。角平均取常数项，$q\int_\C e^{-q|d|^2}\dd(d)=1$。反向换指标可验两端边界律。物理截面有界，像和及固定阶导数在紧集上绝对一致收敛。投影核有有限迹，从而截面空间有限维。
+ 
+令 $K=K_1$，$\xi=10^{-9}$，$\kappa=1+\xi$。第 $j$ 壳 $10j\le|\lambda|<10(j+1)$ 内，格点周围的半径 $5$ 开盘不交，故点数至多 $(2j+3)^2\le25j^2$。设
+\[
+ \mathcal L(s)=25\sum_{j\ge1}j^2e^{-sj}
+       =25e^{-s}(1+e^{-s})/(1-e^{-s})^3 .
+\]
+由 (6)，$|K(z,z)-1|\le\mathcal L(50)<\xi$，$|K(z,w)|\le\kappa$，绝对行积分至多 $2$。$2K(z,w)^2$ 的同像部分为 $K_2$。对异像项按像差分组，绝对行列积分均至多 $2\sum_{\lambda\ne0}e^{-|\lambda|^2/4}\le2\mathcal L(25)<\xi$。这给出相应算子范数误差。
+\key{中心等距}
+对电荷 $q$ 的全纯部分 $U$ 写
+\[
+ e^{-q|c|^2/2-\sqrt q\,\bar c A}U(c+A/\sqrt q)
+      =\sum_{j\ge0}U_j(c)A^j/\sqrt{j!}.
+\]
+对 $U,V$ 两式取混合内积并平移基本域，得到 $e^{|A|^2}\ang{U}{V}_q$。比较系数即有
+\[
+ \int_\Omega\ang{U_i}{V_j}\dd(c)=\delta_{ij}\ang{U}{V}_q .
+\]
+加权相对位移之和为零时，相对系数正好服从总电荷的中心边界律。
+\key{占据}
+$[b_z,b_w^\dagger]=K(z,w)$。对归一化单模占据数 $l$ 用 $l\le1+l(l-1)/2$，得
+\[
+ \|b_z u\|^2\le\kappa\|u\|^2+\frac{\|b_z^2u\|^2}{2(1-\xi)}.
+ \tag{7}
+\]
+接触零模经再湮灭仍是零模，故 $\|b_wb_zG_a\|^2\le\kappa^2\|G_a\|^2$。
+
+
+\pagepart{II　插入与高斯积分}{05}{插入场是切向迹的伴随}
+固定任意 $G\in\GG$，定义
+\[
+ y=\sqrt{3/2}\,T^*G,\quad \Phi=Ry,\quad
+ h=\|G\|^2,\quad Y=\|y\|^2,\quad f=\|\Phi\|^2,\quad X_r=\|g_r\|_4^2 .
+\]
+下文在物理标架中作积分。插入一个新粒子的直达核与其周期化为
+\[
+ D(x,z)=\tfrac23(x-z)e^{-|x-z|^2/3}G_{(2x+z)/3},\qquad
+ \widetilde D(x,z)=\sum_{\lambda\in\Lambda}\chi_\lambda(z)^{-1}D(x,z+\lambda).
+\]
+\key{引理 3}
+有
+\[
+ y_x=\int_\Omega b_z^\dagger\widetilde D(x,z)\dd(z),\qquad
+ \Phi_{x,z}=2b_z\widetilde D(x,z).
+ \tag{8}
+\]
+令 $a=(2x+z)/3$、$p=\sqrt{2/3}(x-z)$。恒等式 $2|x|^2+|z|^2=3|a|^2+|p|^2$ 表明 $D$ 去高斯后全纯。同时移动 $x,z$ 的乘子为 $\chi_\lambda(x)^2\chi_\lambda(z)$。复合律给出 $\widetilde D$ 的两条独立边界律。因而右端第一式确实属于 $\YY$。
+
+用任意 $u\in\YY$ 与该式配对。把 $b_z^\dagger$ 移至第一槽并展开 $z$ 积分，得到 $\int_{\Omega\times\C}\ang{b_z u_x}{D(x,z)}$。固定 $p$ 时，$a$ 的平移域可移回 $\Omega$。逆实雅可比为 $3/2$。设 $U(a,p)=(b_z u_x)^{\hol}$，配对化为
+\[
+ \sqrt{\tfrac32}\int_\Omega e^{-3|a|^2}
+ \int_\C e^{-|p|^2}\ang{U(a,p)}{p\,G^{\hol}(a)}\dd(p)\dd(a).
+\]
+由圆平均，$\int e^{-|p|^2}\bar p^{\,j}F(p)\dd(p)=F^{(j)}(0)$，这里仅需 $j=1$。物理截面有界提供可积的多项式乘高斯支配。一次系数恰为 $\mathcal B_nu$，即得第一式。
+ 
+再把 $b_z^2$ 移过 $b_w^\dagger$。无收缩项由 $b_z^2G_a=0$ 消失，余下 $2K(z,w)b_z$，对 $w$ 用 (6) 得第二式。特别地
+\[
+ b_z\Phi_{x,z}=0,\qquad b_w^2\Phi_{x,z}=0 .
+ \tag{9}
+\]
+这两条消失关系使测试端的四体平方只需处理一个再碰撞质量。
+\key{粒子层}
+$G_a$ 有 $k-1$ 个背景粒子，插入恰将其送至 $k$ 粒子层，$\Phi_{x,z}$ 留下 $k-2$ 个。所有对易式都可先在完整玻色 Fock 空间的有限粒子向量上使用，再限制到所需粒子层。这样避免在截断空间的最高层假设无条件的产生湮灭对易式。
+
+
+\pagepart{II　插入与高斯积分}{06}{两矩与交换项的 Abel 极限}
+定义两个实数
+\[
+ e=\frac49\sum_{r\ge0}(1-8r)(-1)^r3^{-r}X_r,\qquad
+ m=\frac{16}9\sum_{r\ge0}(r+1)3^{-r}X_r .
+ \tag{10}
+\]
+由 (3)、(7) 在 $|s|^2=t$ 上圆平均，平移中心域，得 $\sum X_rt^r/r!\le\kappa h e^t$。取 $t=r>0$ 即可验证两级数绝对收敛。另取 $t=u/3$ 乘 $u e^{-u}$ 积分，得 $m\le4\kappa h$。
+\key{同像项}
+由 (8) 正规排序，$Y$ 的直接项是 $\iint\|\widetilde D\|^2$。同像部分展开成平面积分，以 $p$ 为变量得 $h$。$f$ 的同像部分取 $d=x-z$，此时 $s=d/\sqrt3$，高斯为 $e^{-|d|^2}$。径向矩 $\int e^{-|d|^2}|d|^{2r+2}\dd(d)=(r+1)!$ 给出 $m$。
+\key{交换项}
+将两标签分别展开到平面，交叉项含内积 $\ang{b_wD(x,z)}{b_zD(x,w)}$。取 $q=\sqrt3(a-w)/2$、$c=(3a+w)/4$。交换 $z,w$ 对应
+\[
+ \binom{p'}{q'}=\tfrac13
+ \begin{pmatrix}1&2\sqrt2\\2\sqrt2&-1\end{pmatrix}\binom p q .
+\]
+从 $(c,p,q)$ 回到 $(x,z,w)$ 的实雅可比为 $(3/2)(4/3)=2$，两次插入合给 $2/3$。先乘 $e^{-(1/\rho-1)(|p|^2+|q|^2)}$，$0<\rho<1$，使两因子都平方可积。该正交变换保持此权。总次数正交后抽取 $[p q^r]p'(q')^r=(1-8r)(-1)^r/3^{r+1}$，故阻尼值为
+\[
+ \tfrac49\sum_r(1-8r)(-1)^r3^{-r}\rho^{r+3}X_r .
+\]
+幂次中的 $3$ 来自一次插入及两个复面积元。中心积分可用常数乘 $h|pp'| e^{-(|p|^2+|p'|^2)/2}$ 支配，$p,p'$ 线性独立。令 $\rho\uparrow1$ 得 $e$。同一支配也保证原交换项可以展开。
+\key{异像项}
+令 $L=|\lambda|$。移至两核中点，以均方控制乘积，再对中心用柯西，直接项每像至多 $h(1+L^2/6)e^{-L^2/6}$，一阶矩多因子 $4\kappa$。具体而言，令 $s=d-\lambda/2$，直接项除以 $h$ 后至多为
+\[
+ \tfrac49 e^{-L^2/6}\int_\C (|s|^2+L^2/4)e^{-2|s|^2/3}\dd(s).
+\]
+由 \sref{08} 的计数，求和系数小于 $0.0000071$，从而
+\[
+ |Y-h-e|\le0.00001h,\qquad |f-m|\le0.00004h .
+ \tag{11}
+\]
+
+
+
+\pagepart{II　插入与高斯积分}{07}{一个带参数的高斯积分}
+下一步要估计 $F(x,z,w)=b_w\Phi_{x,z}$ 的相对系数。把 (8) 中的直达场写成
+\[
+ F^\circ(x,z,w)=\tfrac43(x-z)e^{-|x-z|^2/3} b_w b_zG_{(2x+z)/3}.
+\]
+为避免与测试场编号混淆，本节用上标 $\circ$ 专指未周期化的插入场。置
+\[
+ v=(2z+w)/3,\quad t=\sqrt{2/3}(z-w),\quad r=x-v,\quad
+ z=v+t/\sqrt6,\quad w=v-2t/\sqrt6 .
+\]
+固定 $r,v$，由 $2|z|^2+|w|^2=3|v|^2+|t|^2$ 和 (8) 的全纯性，
+\[
+ F^\circ=e^{-|t|^2/2}\sum_{m\ge0}H_m(r,v)\frac{t^m}{\sqrt{m!}},
+ \qquad B_q(r)=\sum_{m\ge0}q^m\int_\Omega\|H_m(r,v)\|^2\dd(v).
+\]
+$H_m$ 已含 $x,v$ 的物理高斯。这里 $0<q<1$ 是求和参数。圆平均与非负项换序给出
+\[
+ B_q(r)=q^{-1}\int_\C e^{-(1/q-1)|t|^2}
+           \int_\Omega\|F^\circ\|^2\dd(v)\dd(t).
+ \tag{12}
+\]
+\key{引理 4}
+写 $\alpha_q=1/q-1$，$D_q=\alpha_q+1/9$，$b_q=\alpha_q/D_q$。则
+\[
+ \boxed{\quad B_q(r)\le
+   \frac{16\kappa^2 h}{9qD_q}\left(b_q^2|r|^2+\frac1{6D_q}\right)
+                       e^{-(2/3)b_q|r|^2}.\quad}
+ \tag{13}
+\]
+事实上，(7) 连用两次后，$G$ 的中心为 $v+2r/3+t/(3\sqrt6)$，对 $v$ 积分恰给 $h$。余下积分为
+\[
+ \frac{16\kappa^2h}{9q}
+ \int_\C |r-t/\sqrt6|^2 e^{-\alpha_q|t|^2-(2/3)|r-t/\sqrt6|^2}\dd(t).
+\]
+将 $t$ 换为 $T+2r/(3\sqrt6 D_q)$。此时 $r-t/\sqrt6=b_qr-T/\sqrt6$，指数为 $-D_q|T|^2-(2/3)b_q|r|^2$。一次项为零，常数项与二次项分别使用 $1/D_q,1/D_q^2$。这证明 (13)。代入两组参数，
+\[
+ \begin{aligned}
+ B_{1/2}(r)&\le\kappa^2h\left(\tfrac{324}{125}|r|^2+\tfrac{12}{25}\right)e^{-3|r|^2/5},\\
+ B_{3/4}(r)&\le\kappa^2h(3|r|^2+2)e^{-|r|^2/2}.
+ \end{aligned}\tag{14}
+\]
+\key{两种权重的分工}
+第一组与 $|c_m|$ 的衰减率匹配。第二组给内相对模较大的权，换取对总次数的控制。只要外相对变量的增长仍小于高斯的衰减，求和与积分便可直接在物理坐标中进行，无需在五电荷中心上再构造带权平移算子。
+
+
+\pagepart{II　插入与高斯积分}{08}{沿外标签展开周期像}
+对 $F$ 按 \sref{07} 的 $t$ 展开，令 $V_{m,11}$ 为第 $m$ 个物理系数在 $(x,v)\in\Omega^2$ 上的范数平方。取联合平方确定的实权 $c_m$，$c_0=c_1=0$，$|c_m|\le10\cdot2^{-m}$，定义
+\[
+ \ell=\tfrac32\sum_m c_m V_{m,11}.
+ \tag{15}
+\]
+\key{为什么可以换轴}
+直达项同时平移 $x,z$ 具有电荷 $(2,2)$ 的乘子。$b_z$ 自身带一个电荷一因子，故从 (8) 得
+\[
+ F=\sum_{\lambda}\chi_\lambda(z)^{-2} F^\circ(x,z+\lambda,w)
+   =\sum_{\lambda}\chi_{-\lambda}(x)^{-2} F^\circ(x-\lambda,z,w).
+\]
+第二个乘子与 $t$ 无关。固定相对圆上，$G$ 有界，直达核对远像有高斯衰减，可逐像取系数。展开模方时，以第一像将 $x$ 铺到平面，第二像只留下像差和模一相位。对模指标和 $v$ 用柯西，单个非零像差的贡献满足
+\[
+ |\mathcal E_\lambda|\le15\int_\C
+       \sqrt{B_{1/2}(r)B_{1/2}(r+\lambda)}\dd(r) .
+\]
+该上界也控制展开中各项的绝对值之和。令 $L=|\lambda|$、$s=r+\lambda/2$。由 $|r|^2+|r+\lambda|^2=2|s|^2+L^2/2$，在 (14) 的多项式因子上用算术平均，
+\[
+ |\mathcal E_\lambda|\le15\kappa^2h
+        \left(8+\frac{27}{25}L^2\right)e^{-3L^2/20}.
+ \tag{16}
+\]
+零像亦有限，以下格点和收敛，从而容许跨模换序。
+\key{计数与求和}
+$[10,11)$ 中至多六点，否则两矢量夹角至多 $2\pi/7$，余弦大于 $0.62$。两长度在 $[10,11]$ 上取端点，距离平方仍小于 $100$。$[11,20)$ 至多 $25$ 点。两种像界均随 $L\ge10$ 递减。$j\ge2$ 的壳层总额除去公共因子后逐壳至多 $43500j^4e^{-15j^2}$，和小于 $10^{-12}/\kappa^2$。
+\[
+ \begin{aligned}
+ \sum_{\lambda\ne0}|\mathcal E_\lambda|/h
+ &\le\kappa^2(6\cdot1740\cdot3.06\,10^{-7}
+       +25\cdot2081\cdot1.32\,10^{-8})+10^{-12}<0.003882,\\
+ \sum_{\lambda\ne0}E_0(L)
+ &\le 6\tfrac{53}{3}\cdot5.78\,10^{-8}
+ +25\tfrac{127}{6}\cdot1.75\,10^{-9}+10^{-12}<0.0000071 .
+ \end{aligned}
+\]
+第一行按 $h>0$ 书写，$h=0$ 时场恒零。第二行中 $E_0(L)=(1+L^2/6)e^{-L^2/6}$，即 (11) 所用的格点权。
+
+
+\pagepart{II　插入与高斯积分}{09}{高次尾项与有限角模的分界}
+同像项保留全部符号。置 $C=(2x+3v)/5$，$u=\sqrt{6/5}\,r$，有 $2|x|^2+3|v|^2=5|C|^2+|u|^2$。定义电荷五中心系数 $h_{mj}$，
+\[
+ H_m(r,v)=e^{-(5|C|^2+|u|^2)/2}
+                \sum_{j\ge0}h_{mj}(C)\,u^j/\sqrt{j!}.
+\]
+固定 $r$ 后可平移中心积分域。外相对变量的面积元给 $5/6$，同 (15) 的 $3/2$ 合成 $5/4$。同像代价是 $\frac54\sum_{m,j}c_m\|h_{mj}\|_5^2$。取有限部分
+\[
+ p_{\rm ang}=\frac54\sum_{m+j\le47}c_m\|h_{mj}\|_5^2 .
+ \tag{17}
+\]
+\key{放大外相对次数}
+因 $2|r|^2/5=|u|^2/3$，加权径向积分把第 $j$ 次的权改为 $(3/2)^{j+1}$。所以
+\[
+ \begin{aligned}
+ \frac54\sum_{m,j}(3/4)^m(3/2)^j\|h_{mj}\|_5^2
+ &=\int_\C e^{2|r|^2/5}B_{3/4}(r)\dd(r)\\
+ &\le\kappa^2h\int_\C(3|r|^2+2)e^{-|r|^2/10}\dd(r)
+ =320\kappa^2 h .
+ \end{aligned}
+\]
+由于 $2^{-m}=(2/3)^{m+j}(3/4)^m(3/2)^j$，$m+j\ge48$ 的代价绝对值至多 $3200\kappa^2(2/3)^{48}h<0.00001130h$。连同 (16)，得到
+\[
+ \boxed{\quad |\ell-p_{\rm ang}|\le0.0039h.\quad}
+ \tag{18}
+\]
+\key{与原多项式表的对应}
+设 $(b_w b_zG_a)^{\hol}$ 在 $C=(3a+z+w)/5$ 处的 $d$ 次齐次项为 $P_d(A,B)$，$A=a-z,\ B=3a+z-4w$。置 $T'=z-w,\ U'=3x-2z-w$。插入 $a=(2x+z)/3$ 后得到
+\[
+ \mathcal F_d(T',U')=\tfrac49(U'-T')
+         P_d\big(2(U'-T')/9,\,2(U'+5T')/3\big).
+ \tag{19}
+\]
+故 $m+j=d+1$。因 $t=\sqrt{2/3}\,T'$，$u=\sqrt{2/15}\,U'$，原始单项式系数的范数平方应乘 $\frac54 c_m m!j!(3/2)^m(15/2)^j$。这说明保留的是 $d\le46$，同时解释了为何不能再乘一次 $3/2$。
+\begin{center}\tabsize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+以 $h$ 为单位的代价 & 原《Flux》上界 & 本文上界\\\midrule
+非零像 & $0.015612848$ & $0.003882$\\
+$d\ge47$ 的直达尾项 & $0.001594499$ & $0.00001130$\\
+合并后采用的上界 & $0.017207347$ & $0.003900$\\\bottomrule
+\end{tabular*}\end{center}
+
+
+
+\pagepart{III　局部约束与切向压缩}{10}{移动哪个中心决定二项权重}
+沿用 (19)，令 $P_d(A,B)=\sum_{r+i=d} p_{ri}(C) A^r B^i$。两个归一化相对坐标为 $\sqrt3 A/2$ 和 $B/(2\sqrt5)$。定义
+\[
+ Z_{ri}=r!i!\,(4/3)^r20^i\|p_{ri}\|_5^2 .
+\]
+\key{双背景约束}
+因 $(3a+z)/4=C+B/20$，固定 $C,B$ 时第一相对变量独立变化，故 $p_{0i}=p_{2i}=0$。$z=w$ 和交换 $z,w$ 分别给出
+\[
+ P_d(A,3A)=0,\qquad
+ P_d(A,B)=P_d\big((A+B)/4,(15A-B)/4\big).
+ \tag{20}
+\]
+这些条件允许 $p_{1i}$ 非零。低于五次的消失由 \sref{11} 证明。
+\key{移动旧中心}
+对电荷 $q$ 的接触零模 $U$，令新粒子固定于 $z$，旧中心取 $z+D/\sqrt q$。归一化总中心位移与相对位移分别是 $\sqrt{q/(q+1)}D$ 和 $D/\sqrt{q+1}$。取第 $j$ 个归一化系数，按 \sref{04} 的中心等距，交叉项因中心阶不同而消失。对旧中心的第 $j$ 阶系数用 (7)，接触条件经取系数保留。先对 $G$ 再对 $g_r$ 应用，得到
+\[
+ \begin{aligned}
+ \sum_{r\le j}\binom jr\frac{3^{j-r}}{4^j}X_r&\le\kappa h,\\
+ \sum_{i\le j}\binom ji\frac{4^{j-i}}{5^j}Z_{ri}&\le\kappa X_r .
+ \end{aligned}\tag{21}
+\]
+也可在两个相对圆上直接用 (7)，得 $\sum Z_{ri}u^rv^i/(r!i!)\le\kappa^2h e^{u+v}$。将 $u,v$ 分别按均值 $s\in(0,1)$ 的指数密度积分，
+\[
+ \sum_{r,i}s^{r+i}Z_{ri}\le \kappa^2h/(1-s)^2 .
+ \tag{22}
+\]
+\key{移动新粒子}
+反过来固定 $a$，令 $z=a+D$。定义局部模式
+\[
+ e^{-\sigma_a(D)+|D|^2/2} b_{a+D}
+  =\sum_{j\ge0} a_j(a)D^j/\sqrt{j!},\qquad
+ N_j=\int_\Omega\|a_j(a)G_a\|^2\dd(a).
+\]
+两位移变为 $D/2$ 和 $-\sqrt3 D/2$。同样的正交性给出精确读数
+\[
+ N_j=\sum_{r\le j}\binom jr\frac{3^r}{4^j}X_r .
+ \tag{23}
+\]
+这里 $3$ 的幂次与 (21) 第一行相反。这个区别决定了十个权重作用在哪一组系数上。
+
+
+\pagepart{III　局部约束与切向压缩}{11}{三点缺项如何限制局部占据}
+固定 $a$，置 $x=G_a$，$d_i=a_i(a)/\sqrt{i!}$。由 $g_0=0$ 与对角接触，
+\[
+ d_0x=0,\qquad\sum_{i=0}^t d_i d_{t-i}x=0\quad(t\ge0).
+ \tag{24}
+\]
+\key{四次关系}
+令 $F(a;z,w)=(b_{a+z}b_{a+w}G_a)^{\hol}$，$f_{ij}=[z^i w^j]F$。交换性和对角零点给出 $f_{0j}=f_{11}=f_{12}=0$、$2f_{13}+f_{22}=0$。固定第二个背景粒子的绝对位置。由 $g_2=0$ 及 $c=a+z/4$，二次系数是一次系数沿旧中心求导的 $1/4$。换回相对位移 $w$，
+\[
+ 4[z^2]F=(\pd_a-\pd_w)[z]F,\qquad
+ 4f_{22}=\pd_a f_{12}-3f_{13}=-3f_{13}.
+\]
+所以 $5 f_{13}=0$。恢复局部磁标架时混入的低阶项均为零，故 $d_3d_1x=0$。
+\key{极值词}
+称指标串 $w=(j_1,\ldots,j_s)$ 为词，对应可交换的 $d_{j_s}\cdots d_{j_1}$。在长度和总次数固定的所有非零作用中取 $\sum j_i^2$ 最大者。若其中有一对相差至多一，则它在该对固定和下使平方和最小。将其余算子作用于 (24)，其他无序对都有更大平方和，故全零。原项只剩一倍或两倍，矛盾。
+
+极值词的相邻指标至少差二。首项为一时不能再有三，故各项至少为 $1,4,6,\ldots,2s$。首项至少为二时下界更强。对每个非零词的任一子词重复论证，升序前缀满足
+\[
+ \boxed{\quad j_1+\cdots+j_i\ge i^2+i-1\qquad(1\le i\le s).\quad}
+ \tag{25}
+\]
+极值在全体自然数指标上取，间距限制仅用于极值词。因而目录允许 $(3,3)$ 这样的重复指标。$s=2$ 给出双背景最低总次数五。中心随位移平移只会在低次消失后混入零项，故同样适用于 $P_d$。
+\key{十一列的 Gram 界}
+令 $\Gamma_{ij}=[a_i,a_j^\dagger]$，$0\le i,j\le10$。由 (6) 的局部核展开，每个非零像除相位外的系数模至多 $L^{i+j} e^{-L^2/2}/\sqrt{i!j!}$。余因子是交替和，相邻项绝对值比 $(i-r)(j-r)/((r+1)L^2)\le1$。沿列倒推比值至多 $\sqrt{10}/10<0.32$，因此
+\[
+ \|\Gamma-I\|\le\frac{25\cdot10^{20}e^{-50}}{0.68\cdot10!}
+     \frac{1+e^{-40}}{(1-e^{-40})^3}<2.1\,10^{-7}.
+ \tag{26}
+\]
+具体地，除去局部高斯后，非零像含 $e^{X\bar Y+X\bar\lambda-\lambda\bar Y}$。按 $X\bar Y$ 的次数展开即得上述交替和。第 $j$ 壳用 $20\log j\le10(j^2-1)$ 控制多项式因子，余下几何级数给出 (26)。
+
+
+\pagepart{III　局部约束与切向压缩}{12}{等距补全与局部矩阵}
+置 $b=1.00000021$。将单粒子局部模式排成 $L:V_1\to\C^{11}$，$LL^*=\Gamma$。由 (26)，$C=L/\sqrt b$ 是收缩。取 $D=(I-C^*C)^{1/2}$，则 $v\mapsto(Cv,Dv)$ 等距。固定 $x=G_a\in\HH_N$，$N=k-1$。对长 $s$ 的有序词定义
+\[
+ u_s(w)=\frac{D^{\otimes(N-s)}a_{j_s}\cdots a_{j_1}x}{\sqrt{s!\,b^s}},
+ \quad J(w)=\prod_{j\in w}j!,\qquad q_w=u_s(w)/\sqrt{J(w)} .
+\]
+$s>N$ 时置零。展开 $(C^*C+D^*D)^{\otimes N}$，每种选择的重数除以湮灭阶乘给 $1/s!$。对两个固定的长 $l$ 首词 $\alpha,\beta$，在剩余 $N-l$ 个位置做同一展开，得
+\[
+ \sum_{s\ge l}\frac{s!}{(s-l)!}\sum_{|\eta|=s-l}
+   \ang{u_s(\alpha\eta)}{u_s(\beta\eta)}
+   = b^{-l}\ang{a_\alpha x}{a_\beta x}.
+ \tag{27}
+\]
+\key{有限目录}
+由 (25)，仅需 $1\le j_i\le10$、$s\le9$。省略的词置零。令 $\mu(w)=s!J(w)/\prod_j n_j(w)!$，$n_j$ 为重数。$I_t=\{j:1\le j\le t-j\le10\}$。对升序余词 $z$，写 $Q_j=q_{\operatorname{sort}(j,t-j,z)}$。当 $2\le t\le11$ 时，由 (24) 有
+\[
+ \sum_{j\in I_t}(2-\one_{2j=t})Q_j=0 .
+ \tag{28}
+\]
+超出十的指标只能与零配合。设 $v_j$、对称矩阵 $M_t$ 为主证书的单体与配对权，均除过公共分母。有限目录断言
+\[
+ \begin{aligned}
+ O_0&=\sum_{w\ne\varnothing}\mu(w)\Big(\sum_{j\in w}v_j\Big)\|q_w\|^2,\\
+ P_0&=\sum_{s=2}^9s(s-1)\sum_{|z|=s-2}\mu(z)
+        \sum_{t=2}^{20}\sum_{j,l\in I_t}M_{t,jl}\Rr\ang{Q_j}{Q_l},\\
+ O_0+P_0&\le p_*\sum_{w\ne\varnothing}\mu(w)\|q_w\|^2,\qquad p_*=0.949193266107529 .
+ \end{aligned}\tag{29}
+\]
+式 (29) 的词与余词均升序。按长度与总次数分成 $138$ 块，在 (28) 的核上有 $2109$ 个正主元。线性关系中的异指标倍数不进入配对矩阵。由 (27) 的 $l=0,1,2$ 三种读数，非空质量至多 $\|x\|^2$，$O_0$ 与 $P_0$ 分别是实际单体、双体型的 $b^{-1}$、$b^{-2}$ 倍。
+
+例如 $l=2$ 时，固定两首字母 $j,t-j$，唯一待压缩的是有序余词 $\eta$。两端除去首字母的阶乘根后，留下 $J(\eta)$。余词排列数为 $(s-2)!/\prod_i n_i(\eta)!$，故系数正是 $s(s-1)\mu(\eta)$。这也保留了不同首词间的交叉项。
+
+
+\pagepart{III　局部约束与切向压缩}{13}{把有限角模还原到同一组局部量}
+记 $o=\sum_jv_j N_j$，$\mathcal V$ 为对 $\sum_{t,j,l}M_{t,jl}\Rr\ang{d_jd_{t-j}G_a}{d_ld_{t-l}G_a}$ 的中心积分，求和范围如 (29)。由 (23)，$o=\sum_{r\in\mathcal I_0}C_r(v) X_r$，其中
+\[
+ \mathcal I_0=\{1,3,4,\ldots,10\},\qquad C_r(v)=\sum_{j=r}^{10}v_j\binom jr3^r4^{-j}.
+\]
+这九个系数均为正。积分 (29) 得 $bo+\mathcal V\le b^2p_*h$。因此
+\[
+ o+\mathcal V\le0.949193665h.
+ \tag{30}
+\]
+这里仅在积分后用了 $o\ge0$。证书的若干 $v_j$ 为负。
+\key{同次交叉项}
+置 $W_{d,t,j}=[Z^jW^{t-j}](Z+W)^{t-d}P_d(-Z,Z-4W)$。令两粒子相对 $a$ 的位移为 $Z,W$，中心位移为 $(Z+W)/\sqrt5$。依 \sref{04} 的正交性，不同 $d$ 的中心导数阶不同。于是 $\mathcal V=\sum_d\mathcal V_d$，
+\[
+ \mathcal V_d=\sum_{t=d}^{20}
+ \sum_{j,l\in I_t}\frac{M_{t,jl}\Rr\ang{W_{d,t,j}}{W_{d,t,l}}_5}
+      {5^{t-d}(t-d)!}.
+\]
+缺失的配对权取零。记 $p_d$ 为 (17) 中 $m+j=d+1$ 的贡献。对主证书的非负权 $u_{rj}$ 置 $\lambda_{ri}=\sum_{j\ge i}u_{rj}\binom ji4^{j-i}5^{-j}$。由 (19)、(20) 在相容核上检验 $5\le d\le46$，得到
+\[
+ p_d\le\mathcal V_d+\sum_{r+i=d}\big(\lambda_{ri}+0.000006\cdot0.95^d\big) Z_{ri}.
+ \tag{31}
+\]
+共 $42$ 块、$442$ 个正主元。记 $a_*=1.364494908857396$，$D_r=4[4a_*(r+1)-(1-8r)(-1)^r]/3^{r+2}$，$\beta_r=\kappa\sum_j u_{rj}$。由 (21)、(22) 及低阶证书，
+\[
+ \sum_i\lambda_{ri}Z_{ri}\le\beta_r X_r,\quad
+ D_r+\beta_r\le C_r(v)\ (r\in\mathcal I_0),\quad
+ \sum_{r>10}\beta_rX_r\le0.000151386h .
+\]
+最后一项只到 $r=14$，用 (21) 的 $j=4r$ 行。再用下页的 $\sum_{r>10}D_rX_r\le0.001413546h$。把 (30)、(31) 相加并用 (22) 控制 $0.002400001h$，得到
+\[
+ \boxed{\quad a_*m+p_{\rm ang}\le e+0.9531585981h.\quad}
+ \tag{32}
+\]
+
+
+
+\pagepart{III　局部约束与切向压缩}{14}{一组整数权重同时估计两矩}
+\key{补足 (32) 的尾项}
+由 (21) 中 $j=4r$ 的单列，$X_r/h\le\kappa4^{4r}/[\binom{4r}r3^{3r}]$，$h=0$ 时直接取零场。$D_{11},D_{13},D_{15}<0$，$X_{12}\le7.58h,\ X_{14}\le8.18h$，故这五项的和至多 $0.00121h$。$r\ge16$ 时
+\[
+ D_r\le\frac{4[4a_*(r+1)+8r-1]}{3^{r+2}}
+       \le 0.000006(19/20)^r .
+\]
+代入 $16$ 后，分子逐步放大倍数小于 $57/20$。用 \sref{06} 的生成函数作指数平均，$\sum s^r X_r\le\kappa h/(1-s)$。故尾项总额小于 $0.001331h$，足够取上页的较宽常数。
+\key{合并权重}
+取 $A_0=0.0110415562$、$B_0=0.0024035625$，令
+\[
+ 10^6(w_1,\ldots,w_{10})=(12997,9082,6926,3011,1875,740,443,147,110,74).
+\]
+从空词开始，每次添加不小于末字母且满足 (25) 的指标。下表列出所有 $3093$ 个非空词按长度的计数和最大整数和。
+{\tabsize\begin{center}\setlength\tabcolsep{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}\toprule
+长度 &1&2&3&4&5&6&7&8&9&10\\\midrule
+词数&10&51&176&449&838&952&519&96&2&0\\
+最大和&12997&16008&16748&16895&16969&16970&16378&13515&702&--\\\bottomrule
+\end{tabular*}\end{center}}
+用 (27) 的单体读数，$\sum_jw_jN_j\le0.016970\, b h$。令 $C'_r$ 为 $A_0e+B_0m$ 中 $X_r$ 的系数，清分母可验 $C'_r\le C_r(w)$ 对九个低阶成立。对 $r\ge11$，
+\[
+ C'_r\le0.000033\,2^{-r-11}\binom{r+10}{10}.
+\]
+在 $11$ 处直接比较。去掉 $3^{-r}$ 后，左边的绝对值上界线性增长，逐步比小于 $3/2$，右边至少按 $3/2$ 增长。将 \sref{06} 的生成函数乘 $t^{10}e^{-2t}/10!$ 积分，右侧的权重和给出 $\kappa h$。于是
+\[
+ \boxed{\quad A_0 e+B_0m
+ \le (0.016970\,b+0.000033\,\kappa)h=0.017003003563733h.\quad}
+ \tag{33}
+\]
+这一步没有假定交换项 $e$ 非负，也无需独立估计两个矩的最大值。
+\par
+若要逐项核对，待比较的系数为
+\[
+ C'_r=\frac{4 A_0(1-8r)(-1)^r+16 B_0(r+1)}{3^{r+2}}.
+\]
+这里 $r=1$ 是真实参与比较的一行，只有 $r=0,2$ 因缺项而略去。
+
+
+\pagepart{III　局部约束与切向压缩}{15}{从联合平方读出受限谱隙}
+\key{插入侧}
+把 (33) 乘 $61/40$ 加到 (32)。令 $\zeta=1-(61/40)A_0=0.983161626795$，$\eta=(61/40)B_0=0.0036654328125$。则
+\[
+ (a_*+\eta)m+p_{\rm ang}\le\zeta e+0.979088178535h .
+\]
+令 $\Delta_0=h+e-Y,\ \Delta_1=f-m,\ \Delta_p=\ell-p_{\rm ang}$。由 (11)、(18)，
+\[
+ \zeta\Delta_0+(a_*+\eta)\Delta_1+\Delta_p
+ \le0.00396455802993474584h<0.00407344826h
+ \tag{34}
+\]
+（严格号取 $h>0$）。因为右端最后一个常数等于 $\zeta-0.979088178535$，得到
+\[
+ (a_*+\eta)f+\ell\le\zeta Y-0.00010889h .
+ \tag{F}
+\]
+未用 $e\ge0$ 或 $\ell\ge0$。各次比较须使用同一组 $c_m$。
+\key{测试侧}
+对 $t\in\ran R$，记 $u=\|t\|^2,\ J=\|R^*t\|^2$。本稿采用的联合测试为
+\[
+ 2\chi\Rr\ang{\Phi}{t}+\sigma u\le J+(a_*+\eta)f+\ell ,
+ \quad \chi=1.0036,\quad \sigma=0.0308 .
+ \tag{J}
+\]
+将 (F) 代入，固定 $t$ 后让 $y=\sqrt{3/2}\,T^*G$ 跑遍 $U^\perp$。沿 $G$ 配方，或直接取 $y=(\chi/\zeta)P_{U^\perp}R^*t$，得
+\[
+ J-\sigma u\ge\frac{\chi^2}{\zeta}\|P_{U^\perp}R^*t\|^2 .
+\]
+设 $\rho=\zeta/\chi^2<1$。背景的 (S) 给 $J\ge gu$，故
+\[
+ \ang{t}{Bt}\ge(1-\rho)J+\rho\sigma u
+ \ge\big((1-\rho)g+\rho\sigma\big)u\ge 0.0415\,u .
+ \tag{35}
+\]
+由引理 2 得主结论。若只用上式本身给出的 $J\ge\sigma u$，仍可取 $\lambda=\sigma$。加强到 (35) 才需第二次使用 (S)。
+\key{另一个方向}
+取 $R^*t=(I-P)y,\ P=P_{\ker R}$，并在 (J) 中用 $\chi t$。得到 $\chi^2\|(I-P)y\|^2\le\zeta Y-0.00010889h$。因此 $TPT^*$ 在 $\GG$ 上正定，且 $\|Py\|^2\ge(1-\rho)Y$。式 (35) 在原相对投影下界 $(1-\rho)g$ 的基础上还保留了 $\rho\sigma$。
+
+
+
+\pagepart{IV　联合平方与单场}{16}{从正规排序到有符号角模}
+下面同时推导 (S) 与 (J)。先令 $F^0=t\in\ran R$、$F^1=\Phi$。外标签 $x$ 随每个内积一起积分，以下只写活动标签 $z$。定义
+\[
+ (b_wF_z^a)^{\hol}=\sum_{m\ge0} f_m^a(C)\frac{r^m}{\sqrt{m!}},
+ \quad C=(2z+w)/3,\quad r=\sqrt{2/3}(z-w).
+\]
+写 $U_{ab}=\ang{F^a}{F^b}$，$V_{m,ab}=\ang{f_m^a}{f_m^b}_3$。于是 $U_{00}=u=\|t\|^2$、$U_{11}=f$，$\mathcal X=2\Rr U_{01}$，$J=\|R^*t\|^2$。两场来自 $R$，故 $f_1^a=0$。由 (9) 还有 $f_0^1=0$、$b_w^2 F_z^1=0$。令 $D=\iint\|b_w^2t_z\|^2$，这里及下文 $D$ 是标量。
+
+\key{引理 5}
+有
+\[
+ J\ge(1-\xi)u+D+s,\qquad s=\sum_{m\ge0}3(-1/2)^m V_{m,00}.
+ \tag{36}
+\]
+把 $R^*t=\int b_z^{\dagger 2}t_z\dd(z)$ 平方，换序两次。无收缩项由 $b_w^2 t_z=b_z^2t_w$ 给出 $D$。双收缩项为 $2K^2$ 的二次型，依 \sref{04} 在 $[(1-\xi)u,(1+\xi)u]$ 内。单收缩项为
+\[
+ 4\Rr\iint K(z,w)\ang{b_wt_z}{b_zt_w}\dd(z)\dd(w).
+\]
+展开核并用乘子抵消相位，置 $w=z+d$，$r=-\sqrt{2/3}\,d$，$C=z+d/3$。令 $F(C,r)$ 为上式 $a=0$ 的全纯展开。单收缩项成为
+\[
+ 4\Rr\int_\C e^{-4|d|^2/3}\!
+ \int_\Omega e^{-3|C|^2-\bar C d}
+ \ang{F(C,r)}{F(C+d/3,-r)}\dd(C)\dd(d).
+\]
+内层由中心等距中零阶和任意阶的混合正交性，等于 $\ang{F(\cdot,r)}{F(\cdot,-r)}_3$。角平均保留同次项，径向积分给
+\[
+ 4(-2/3)^m\int_0^\infty e^{-4x/3}x^m\,dx/m!=3(-1/2)^m.
+\]
+物理范数有界给出 $\|F(\cdot,r)\|_3^2\le C_t e^{|r|^2}$，可积余因子保证绝对收敛。整个证明对满足交换条件的任意单场同样成立，未调用原像。
+
+\key{变分含义}
+局部下界保留 $\|t\|^2$ 有明确的几何理由。取 $P=P_{\ker R}$，有
+\[
+ 2\Rr\ang{\Phi}{t}-\|R^*t\|^2
+ =\|(I-P)y\|^2-\|(I-P)y-R^*t\|^2 .
+\]
+旧的做法固定 $G$，对 $t$ 取上确界以估计 $\|(I-P)y\|^2$。本文固定 $t$，对 $G$ 取上确界，所得正项直接约束受限逆。两种取法分别对应同一矩阵的两个舒尔补。
+
+
+\pagepart{IV　联合平方与单场}{17}{可极化的占据行与四体相容性}
+在同一基点定义 $\widehat F_z(X)=e^{-2\sigma_z(X)+|X|^2}F_{z+X}$，$\widehat b_z(Y)=\sum_i a_i(z)Y^i/\sqrt{i!}$，以及 $P_j(F)=\sqrt{j!/2^j}[X^j]\widehat F_z(X)$。本节的 $P_j$ 仅指局部系数。用 \sref{02} 的四体坐标，令
+\[
+ (b_w b_v F^a_z)^{\hol}=\sum_{d\ge0}\sum_{i=0}^{\lfloor d/2\rfloor}
+ C^a_{di}\,U'^{\,d-2i}V'^{\,2i},\quad
+ U'=2z-w-v,\quad V'=2(w-v).
+\]
+中心为 $(2z+w+v)/4$。令 $q_d=4^d d!\|C^0_{d0}\|_4^2$。由三体一次系数消失、$F^0$ 的交换及 (9)，有
+\[
+ \begin{gathered}
+ \sum_i(d-3i)4^i C^a_{di}=0,\qquad C^0_{d0}=0\ \ (d\text{ 奇}),\\
+ C^1_{d0}=0,\qquad \sum_i4^iC^1_{di}=0 .
+ \end{gathered}\tag{37}
+\]
+末式取 $w=z$，此时 $V'=2U'$。第一行的方向导数与 \sref{02} 相同。
+\key{占据行}
+对实对称矩阵 $O$ 记 $[O,U]=\sum_{a,b}O_{ab}\Rr U_{ab}$。当 $O\succeq0$ 时有
+\[
+ \begin{aligned}
+ \mathcal O_j(O)={}&\kappa[O,U]
+ -\sum_{m\le j} \pi_j(m)[O,V_m]
+ +\frac{O_{00}}{2(1-\xi)}\sum_{d\le j}\binom jd 2^{-j}q_d\ \ge0,\\
+ & \pi_j(m)=\binom jm2^{j-m}3^{-j}.
+ \end{aligned}\tag{38}
+\]
+将 $O$ 分解成秩一项，对相应线性组合的 $P_j(F)$ 用 (7)。移动电荷二标签而固定湮灭点，归一化位移的平方比例为 $2/3,1/3$，由中心等距给出 $\pi_j(m)$。两个湮灭点都固定时有 $U'=2X,V'=0$，中心归一化位移为 $X$，故系数为 $\binom jd2^{-j}$。$F^1$ 的双湮灭为零，代价只乘 $O_{00}$。
+\key{圆盘下界}
+在 $|w-z|<5$ 上积分不重复覆盖环面。令 $w=v$ 后，相对高斯为 $e^{-|w-z|^2}$，平移中心基本域并作圆平均，给出
+\[
+ D\ge \sum_{d=0}^{37} I_d q_d,\qquad
+ I_d=1-e^{-25}\sum_{r=0}^d25^r/r! .
+ \tag{39}
+\]
+这里仅截去非负项。含交替号的 (36) 要在与其他行合并后再截断。
+
+
+\pagepart{IV　联合平方与单场}{18}{联合平方的逐项展开}
+对 \sref{19} 表中各 $q$，取 $R_0=X-Y,\ S_0=2X+Y$，在同一点作下列向量列
+\[
+ L^a_{-1}=[X^q]\widehat F^a_z(X),\qquad
+ L^a_{im}=\sqrt{i!}\,a_i^\dagger
+ [R_0^m S_0^{q+i-m}]\widehat b_z(Y)\widehat F^a_z(X).
+\]
+先代入 $X=(S_0+R_0)/3$、$Y=(S_0-2R_0)/3$。先按场的顺序列底行，再按 $(i,m,a)$ 字典序，$0\le i\le I,\ 0\le m\le q+i$。删去 $m=1$ 及 $a=1,m=0$。各列与相应证书正定矩阵 $J_q$ 配对，积分后非负。下面每个配对均乘相应矩阵元。
+\key{底行与收缩}
+置 $T=q+i$，
+\[
+ d_{im}=\frac{i!2^m}{3^T m!(T-m)!},\qquad
+ p_{im}=[X^qY^i](X-Y)^m(2X+Y)^{T-m}.
+\]
+两端均为底行，贡献 $(2^q/q!)U_{ab}$。一端为底行，贡献 $d_{im}p_{im}V_{m,ab}$。这是把 $a_i^\dagger$ 移至对面取 $\sqrt{i!}[Y^i]$，再用归一化位移 $\sqrt{2/3}\,R_0,S_0/\sqrt3$ 的结果。两端含产生算子时，收缩贡献在求和后由
+\[
+ \one_{i=k,\,m=n}(1+(I+1)\omega)d_{im}V_{m,ab}
+\]
+所定义的型控制。这里 $\omega$ 是 $i,k\le I$ 的交换子逐项误差界，见 \sref{19}。先分解 $J_q$ 成各个平方，再把每个平方的 $I+1$ 个产生模式合并。交换子矩阵的算子上界为 $(1+(I+1)\omega)I_{\rm op}$，中心正交随后消去 $m\ne n$。不能把有符号的矩阵元逐项放大。
+\key{无收缩项}
+令 $A'=2X+Y+Z$，$U'=2X-Y-Z,\ V'=2(Y-Z)$，$l=q+i+k-d$。定义
+\[
+ W_{ikm}^d(C^a)=[R_0^m S_0^{q+i-m} Z^k]\,
+ (A')^l\sum_j C^a_{dj}(U')^{d-2j}(V')^{2j}.
+\]
+两端为 $(a,i,m),(b,k,n)$ 的未收缩部分是
+\[
+ \sum_{d\le q+i+k}\frac{i!k!}{4^l l!}
+ \ang{W_{ikm}^d(C^a)}{W_{kin}^d(C^b)}_4 .
+ \tag{40}
+\]
+交换后左槽多取 $k$ 次，右槽多取 $i$ 次。中心位移 $A'/2$ 给 $4^ll!$，不同 $d$ 的中心阶不同。记以上收缩上界及其余精确项之和为 $\mathcal J_q^+$，故 $\mathcal J_q^+\ge0$。
+
+\key{指标检查}
+例如 $q=2,i=k=0$ 时，四体项只允许 $d\le2$。对 $d=2$，(37) 给 $2C^0_{20}-4C^0_{21}=0$，故只有一个自由方向。第二槽另有 $C^1_{20}=0$，整块消失。这个低次例子也说明了为何两槽须各自取核后再配对。
+
+
+
+\pagepart{IV　联合平方与单场}{19}{两组有限矩阵共同验证一个不等式}
+单场情形只留 $F^0=F$，$J=\|A_j^*F\|^2$，$u=\|F\|^2$，$D=Q(F)$。此时 (36)--(40) 仍成立，取 $f=\ell=\mathcal X=0$。双场沿用 \sref{16} 的记号。两种情形令 $L=\max q+2I$，并定义
+\[
+ H_a=\sum_{d=0}^{L}\sum_{j=0}^{\lfloor d/2\rfloor}
+ 4^{d+j}(d-2j)!(2j)!\|C^a_{dj}\|_4^2,\qquad H_\Sigma=\sum_a H_a .
+\]
+\key{有限命题}
+取下表常数。记 $I_d^-$ 为 (39) 中以 $\sum_{r=0}^{120}25^r/r!$ 代替 $e^{25}$ 所得下界。写 $s_{24},\ell_{24}$ 为只取 $m\le24$ 的和。以下差式非负，
+\[
+ \begin{aligned}
+ &c_u u-\chi\mathcal X+c_f f
+  +b\sum_{d=0}^{37}I_d^-q_d+s_{24}+\ell_{24}+\varepsilon H_\Sigma\\
+ &\hspace{12mm} -\sum_{j=0}^{37}\mathcal O_j^{\le24}(O_j)
+ -\sum_q\mathcal J_q^+ \ \ge\ 0 .
+ \end{aligned}\tag{41}
+\]
+这里 $\mathcal O_j^{\le24}$ 只删去 (38) 中 $m>24$ 的负号项，所以仍非负。下表 $b$ 仅表示本节圆盘系数。$O_j,J_q$ 从两份独立整数表除以 $10^{22}$ 得到。
+{\tabsize\begin{center}\setlength\tabcolsep{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+& $q$ & $I$ & $L$ & $c_u$ & $\chi$ & $c_f$ & $b$ & $10^7\varepsilon$\\\midrule
+单场&$2,3,4,5$&8&21&$0.516$&0&0&$0.9605$&8\\
+双场&$2,3,4$&6&16&$0.9681$&$1.0036$&$1.3661$&$0.996$&16\\\bottomrule
+\end{tabular*}\end{center}}
+将差式按 $U,V_m,C_d$ 分块。$V_0$ 只保留第一槽，$V_1=0$。$d\le L$ 限制到 (37) 的核，$L<d\le37$ 只需检验偶次 $q_d$ 的系数。附录 \sref{26} 给出消元方法与主元计数。此处未用 $F$ 有原像。
+\key{产生模式的误差}
+依 (26) 的交替级数证明，每个交换子矩阵元误差满足
+\[
+ \frac{25\cdot10^{2I}e^{-50}}{I!}
+ \frac{1+e^{-(50-I)}}{(1-e^{-(50-I)})^3}\le\omega .
+\]
+第 $j$ 壳使用 $2I\log j\le I(j^2-1)$。$I\le7$ 可取 $\omega=10^{-9}$，$I=8,9$ 可取 $4\cdot10^{-8}$。
+\key{为何准许四体项有误差}
+在 (37) 的核内，$q_d$ 只看 $C^0_{d0}$，其余方向未必有正余量。先在每个方向加入同一归一化代价 $\varepsilon$，可以严格验证差矩阵。下一节再对实际场的总费用求上界。因此有限检验不需要断言四体余项本身处处非负。
+
+
+
+\pagepart{IV　联合平方与单场}{20}{在两个相对坐标上截取同一个球}
+四体误差 $\varepsilon H_\Sigma$ 同时涉及中心附近的全部齐次次数。用一个球就能控制这些次数。令 $w=z+x,\ v=z+y$，取
+\[
+ p=-(x+y)/2,\quad q=(x-y)/\sqrt2,\quad
+ \mathcal D_R=\{|p|^2+|q|^2\le R\},\qquad R=25 .
+\]
+本页 $R$ 是半径的平方。$U'=2p,\ V'=2\sqrt2\,q$，$d\mu(x)d\mu(y)=2d\mu(p)d\mu(q)$。记
+\[
+ I(F)=\int_\Omega\int_{\mathcal D_R}\|b_{z+x}b_{z+y}F_z\|^2
+ \dd(x)\dd(y)\dd(z),\qquad
+ P_L=1-e^{-R}\sum_{k=0}^{L+1} R^k/k! .
+\]
+\key{从球积分读出 $H_a$}
+平移四体中心域后，相对高斯为 $e^{-|p|^2-|q|^2}$。双圆平均消去交叉项。令 $\alpha=d-2j,\ \beta=2j$，径向权为
+\[
+ \int_{s+t\le R,\ s,t\ge0} s^\alpha t^\beta e^{-s-t}\,ds\,dt
+ =\alpha!\beta!\left(1-e^{-R}\sum_{k=0}^{d+1}R^k/k!\right).
+\]
+这是固定 $s+t$ 后的贝塔积分。故 $I(F^a)\ge2P_L H_a$，其中 $2^{2\alpha}8^\beta=4^{d+j}$。对接触零模 $\Phi$，(7) 连用两次，立得 $I(\Phi)\le\kappa^2 R^2 f$。
+\key{一般场上的上界}
+令 $n_w=b_w^\dagger b_w,\ N_w=\|b_wF_z\|^2,\ D_w=\|b_w^2F_z\|^2$。在 $\ang{n_wF_z}{n_vF_z}$ 中换序一次，以 $|K(w,v)|\le\kappa$ 估计收缩，得
+\[
+ \|b_wb_vF_z\|^2\le\tfrac12\sum_{s=w,v}(\|n_sF_z\|^2+\kappa N_s)
+ \le\kappa(N_w+N_v)+(D_w+D_v)/2 .
+\]
+末步用 $\|n_sF_z\|^2=D_s+K(s,s)N_s$。代入 (7)。固定 $x$ 时有 $|p|^2+|q|^2=3|y-x/3|^2/4+2|x|^2/3$。故截面积至多 $4R/3$，支撑在 $|x|\le\sqrt{3R/2}$。同一环面点的代表至多五个，因为其半径五的开盘不交，且 $(5+\sqrt{3R/2})^2<6\cdot25$。因此
+\[
+ I(F^0)\le 2\kappa^2R^2u+\frac{20R}{3}
+             \left(1+\frac{\kappa}{1-\xi}\right)D .
+ \tag{42}
+\]
+\key{体积核对}
+积分变量实际是 $x,y$。归一化的复二维球体积为 $R^2/2$，逆雅可比使其变为 $R^2$。球允许超过一个周期的部分重叠，前面的五重上界只用于含 $D_w,D_v$ 的项。它与 (39) 中要求没有重叠的圆盘下界方向不同。
+
+
+
+\pagepart{IV　联合平方与单场}{21}{恢复全部角模，结清两项误差}
+上页取 $R=25$。单场 $P_{21}>0.682$，双场 $P_{16}>0.939$。记单场 $C=920$，双场 $C=670$，则
+\[
+ H_0\le Cu+250D,\qquad H_1\le(C/2)f .
+\]
+单场略去 $H_1$。这里 $C$ 控制 $\kappa^2R^2/P_L$，$250$ 控制 $(20R/3)(1+\kappa/(1-\xi))/(2P_L)$。两个常数均与背景粒子数无关。
+\key{角模余项}
+令 $T=2|w-z|^2/3,\ \epsilon=6\cdot10^{-6}$。将 $\|b_wF^0_z\|^2$ 乘以 $\tfrac23\epsilon e^{16-T}\one_{T\ge16}$，先在位移平面再在 $z\in\Omega$ 上积分，记为 $\mathfrak g$。中心平移和圆平均给出 $\mathfrak g=\sum_m M_mV_{m,00}$，其中
+\[
+ 2^m M_m=\tfrac12\epsilon e^{-16}\sum_{i=0}^{m}32^i/i!>3\quad(m\ge25).
+\]
+因此 $s-s_{24}\ge-\mathfrak g$。$\ell-\ell_{24}\ge0$ 来自 $m>18$ 的正权。对 $\mathfrak g$ 用 (7)，第一项积分为 $\kappa\epsilon u$。在最近代表 $d$ 处，$|d+\nu|\ge|\nu|/2$ 对每个非零格矢成立。折回含 $D_w$ 的项得
+\[
+ \mathfrak g\le\kappa\epsilon u+
+ \frac{\epsilon\{1+e^{16}\LL(50/3)\}}{3(1-\xi)}D
+ \le0.000007u+0.00003D.
+\]
+\key{同一消元}
+由 (39)、(41)，$b\sum I_d^-q_d\le bD$，且扣除的占据与平方均非负。代入 (36)，写 $H_1=0$ 于单场情形，可得
+\[
+ \begin{aligned}
+ J\ge{}&\chi\mathcal X-(c_f+C\varepsilon/2) f-\ell\\
+ &+(1-\xi-c_u-0.000007-C\varepsilon)u\\
+ &+(1-b-0.00003-250\varepsilon)D .
+ \end{aligned}\tag{43}
+\]
+两行数据的三个有效系数如下。双场中 $f$ 的系数是扣除额。
+\begin{center}\tabsize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}\toprule
+& $u$ 下界 & $D$ 下界 & $f$ 扣除额上界 & 结论\\\midrule
+单场 & $0.483256999$ & $0.03927$ & $0$ & (S)\\
+双场 & $0.030820999$ & $0.00357$ & $1.366636$ & (J)\\\bottomrule
+\end{tabular*}\end{center}
+取 $g=0.483,\ \gamma=0.039$。双场舍去正的 $D$ 项，并用 $a_*+\eta=1.368160341669896$。从而得到 \sref{15} 的 (J)，完成条件定理的解析推导。
+
+
+
+\pagepart{V　推论与边界}{22}{回到固定谱窗与最小秩修正}
+令 $H=A^*A$、$Q=\DD^*\DD$、$K_0=\ker Q$、$d=\dim K_0$。这里的 $Q$ 为算子。考虑 $H+tQ$ 严格小于 $E$ 的本征值数，按重数计。旧谱窗方法需要一个不随系统改变的充分参数。
+\key{核上界}
+若 $k\in K_0$，则 $F=Ak$ 是背景接触零模。在 (36) 的正规排序中，无收缩项为零，双收缩至多 $\kappa\|F\|^2$。在单收缩上用 (7) 和 $\int|K(z,w)|\dd(w)\le2$，得到
+\[
+ \|Hk\|^2=\|A^*F\|^2\le9\kappa\|F\|^2=9\kappa\ang{k}{Hk}.
+\]
+因此 $\ang{k}{Hk}\le9\kappa\|k\|^2$。若 $E>9\kappa$，至少 $d$ 个本征值严格低于 $E$。另一方面，$\ker H\subseteq K_0$，故对 $x\perp K_0$ 有
+\[
+ \ang{x}{(H+tQ)x}\ge(g+t\delta)\|x\|^2\qquad(t\ge0).
+\]
+由极小极大原理，$g+t\delta\ge E$ 即足以得到精确计数。以 $E=10$ 为例，本稿给出
+\[
+ \boxed{\quad t\ge476\quad\Longrightarrow\quad
+    n_{(-\infty,10)}(H+tQ)=\dim\ker Q .\quad}
+\]
+的确，$0.483+476/50=10.003>10$，且 $9\kappa<10$。若用加强值，$0.483+474\cdot0.02011166775=10.0159305135$，故 $t\ge474$ 也足够。
+\key{精确修正}
+设 $i:K_0\hookrightarrow\HH_n$，$L=(EI-H)i$、$B=i^*L>0$，$W_\sharp=LB^{-1}L^*$。由 $EB-L^*L=i^*(EH-H^2)i\ge0$ 知 $0\le W_\sharp\le E P_{\ran L}$。并且 $W_\sharp i=L$，故核恰好抬到 $E$。对 $K_0\oplus K_0^\perp$ 分块，记 $C=H_{01}$，有
+\[
+ H+tQ+W_\sharp-EI=0\oplus S_t,\qquad
+ S_t=H_{11}+tQ_{11}-EI+C^*B^{-1}C .
+\]
+原算子减 $EI$ 后对 $-B$ 配方，严格计数为 $d+n_-(S_t)$，故等于 $d$ 当且仅当修正后至少为 $EI$。任何可行正修正的秩至少为 $d$，因为限制到 $K_0$ 必须支配 $B$。这里未求最小临界耦合。
+\key{固定值域时的最小性}
+对自伴 $W$ 若 $\ran W\subseteq\ran L$，则 $W$ 和 $W_\sharp$ 都在 $\ker L^*$ 上为零。任取 $x$，令 $k=B^{-1}L^*x$，则 $x-ik\in\ker L^*$，从而
+\[
+ \ang{x}{(W-W_\sharp)x}=\ang{k}{(i^*Wi-B)k}.
+\]
+可行性蕴含 $i^*Wi\ge B$。所以在指定值域内，只要 $S_t\ge0$，$W_\sharp$ 就是算子序下的唯一最小可行修正。
+
+
+
+
+\pagepart{V　推论与边界}{23}{平面与双向无限圆柱的条件转移}
+若定理 1 的物理前提在相应的全部大环面上成立，则同一 $\delta$ 可传给平面，以及固定周长 $L\ge10$、固定短周扭相的无限长圆柱。这里每次固定 $n$。平面取边长 $\sqrt{\pi M}$ 的正方形，圆柱取边长 $L,\pi M/L$ 的矩形，基本域都以原点为中心。
+
+\key{把变化的空间放进同一空间}
+在平面或圆柱基本带的物理 $L^2$ 空间上，用限制到基本域、再补零的方式实现单粒子投影 $\Pi_M$。取核 $K_M$ 表示该环面在电荷一的再生核。定义先投影后同点求值的算子
+\[
+ (J_M f)(z)=\iint K_M(z,u)K_M(z,v)f(u,v)\dd(u)\dd(v).
+\]
+它的核绝对行积分至多 $4$，列积分由柯西与 $\int|K_M(z,u)|^2\dd(z)=K_M(u,u)$ 至多为 $\kappa$。故 $J_M$ 及伴随一致有界。
+
+\key{强极限}
+取紧支撑的测试函数。由 (6)，平面极限只保留零像，圆柱极限保留全部短轴像，余项在紧集上一致趋零。对长方向上支撑在 $[-R,R]$ 的输入，在居中的基本域内，输出坐标 $z$ 到任一输入周期像在该方向的距离至少为 $(|z_{\rm long}|-R)_+$。留出半个高斯作支配，其余像和由分离条件一致控制。平面在两个方向上这样做，伴随则分别对两个输出坐标这样做。
+
+故 $\Pi_M,J_M,J_M^*$ 在稠密集上强收敛，由统一范数界延至全空间。极限中的投影由同一高斯再生证明识别。取输入对称投影 $\mathsf S_n$，定义
+\[
+ D_M=\sqrt{n(n-1)(n-2)(n-3)}
+    \left(J_M\otimes J_M\otimes\Pi_M^{\otimes(n-4)}\right)\mathsf S_n .
+\]
+本式在输入投影正交补上补零，所以 $Q_M=D_M^*D_M$ 保留原正谱。固定 $n$ 时有限张量积及伴随均强收敛，故 $Q_M,Q_M^2$ 也强收敛。传递
+\[
+ Q_M^2\ge\delta Q_M\quad\Longrightarrow\quad Q_\infty^2\ge\delta Q_\infty
+\]
+即由谱定理排除 $(0,\delta)$。这个证明无需先证明核投影收敛。
+\vfill
+\note{固定 $n$ 的极限用到了可变的超额磁通。若只有 $M=2n$ 一条序列的估计，便不能直接使用该论证。结论没有加入边缘轨道截断，也不涉及边界激发。}
+
+
+\pagepart{V　推论与边界}{24}{精确判据与旧投影比例的关系}
+为什么固定 $t$ 再取上确界会改变下界？把背景碰撞的能量分布写出来即可看清楚。令 $P=P_{\ker R}$，$K=R^*R|_{(\ker R)^\perp}$。取 $0<\lambda<g$，则 $K\ge gI$，且有下列等价关系，
+\[
+ \boxed{\begin{gathered}
+ R P_{\ker T}R^*|_{\mathcal E}\ge\lambda I_{\mathcal E}
+ \quad\Longleftrightarrow\quad
+ \|Py\|^2\ge\lambda\ang{w}{(K-\lambda I)^{-1}w}\\
+ (y\in\ran T^*,\ w=(I-P)y).
+ \end{gathered}}\tag{44}
+\]
+\key{证明}
+在 (4) 中固定 $y$，令 $M=RR^*|_\mathcal E$。对 $t$ 配方，最大值在 $t=(M-\lambda I)^{-1}Ry$ 处达到，因此 (4) 等价于
+\[
+ \|y\|^2\ge\ang{Ry}{(M-\lambda I)^{-1}Ry}
+ =\ang{w}{K(K-\lambda I)^{-1}w}.
+\]
+最后一式可在 $R$ 的奇异向量基中逐项验证。扣去 $\|w\|^2$ 即得 (44)。空值域情形按空和解释。
+\key{相对投影的代价}
+若只知道 $\|Py\|^2\ge\theta\|y\|^2$，把 (44) 右侧估为 $\lambda\|w\|^2/(g-\lambda)$，从而可取 $\lambda=g\theta$（$0<\theta<1$）。这一估计对每个奇异方向都使用相同的 $g$。实际所需的权重随本征值 $k$ 按 $\lambda/(k-\lambda)$ 递减。
+ 
+若用 \sref{15} 的两种读法，取同一 $\rho=\zeta/\chi^2$，则
+\[
+ \begin{aligned}
+ \lambda_{\rm rel}&=g(1-\rho),\\
+ \lambda_{\rm test}&=g(1-\rho)+\rho\sigma .
+ \end{aligned}
+\]
+二者之差恰是 $\rho\sigma$。补回的量直接来自 (J)，不需要知道任一具体本征值或本征向量。
+\vfill
+\note{(44) 是放宽交换条件后背景算子的充要判据。对实际双碰撞，它给出充分界。没有证明最坏方向必对应交换对称的数据，故不能把所得数值称为最优谱隙。}
+
+
+
+\pagepart{V　推论与边界}{25}{原稿中的其他路线能给出什么}
+\key{从代数延拓到定量延拓}
+《Trace》用切向迹区分交换对称的数据和真实碰撞像。《Angle》把差距写成补回一个粒子后在背景零模上的投影。《Double》把一致性问题写成两个子空间的夹角。《Window》《Sharp》《Radius》则从谱计数反推正谱下界。本文从受限右逆得到谱隙，再在 \sref{22} 推出充分的耦合参数。
+
+半填充时可以保留一个独立的维数核对。若采用《Trace》中的几何计数
+\[
+ \dim\ker A=2,\qquad
+ \dim\ker R=2n^2\binom{n+1}3,\qquad
+ \dim\GG=2n^2\binom n3 ,
+\]
+则由 \sref{15} 的满射及 $\ker R\cap\ker \mathcal B_n=\ker R\cap\ran A$ 得
+\[
+ \dim\ker\DD=\dim\ker A+\dim\ker R-\dim\GG
+             =2+n^3(n-1).
+\]
+此处需额外接受三项几何输入。主证明和谱窗的抽象计数都不依赖这些维数。
+\key{小粒子数与高阶抵消}
+《Five》《Six》直接展开 $\|\DD^*\DD\psi\|^2$，对五、六粒子分别报告 $0.96,0.23$ 的正谱下界。两者采用各自的粒子数和周期条件，不能据此外推所有尺寸。《Cluster》从低能谱窗和消失阶入手，《Square》《Channels》研究局部逆和不同背景对之间的混合项。《Joint》改用 $t,\Phi$ 同时配方，绕开了分别估计每一对之间交叉项的步骤。本文重新选择了两组平方。
+\key{三对的障碍}
+《三对碰撞与双标签交换》报告六粒子平面模型的 $\eta_2$ 约为 $0.219543696227$。同稿的二次反例给出 $2\|y_+\|^2=17/9$、$2\|\Phi_+\|^2=13/9$、$2\|Py_+\|^2=4/9$。直接扣去 $(a_*+0.0012)\|\Phi_+\|^2$ 会失去正性，因为系数大于 $17/13$。该稿的另一条归约留下外标签次数 $0$ 至 $191$ 的延拓，每一列的背景空间仍会增长。两项报告均未作为本文数值输入。
+\key{统计与几何}
+《Laughlin 碰撞映射的推广》讨论固定粒子数闭像、多对相容、费米子和曲面。费米一次碰撞涉及 $0,1,3$ 阶缺项，局部交换符号也会变化。曲面延拓还要处理线丛的正性。本文的两类证书仅用于平坦磁环面的玻色碰撞，不能把 (41) 的矩阵直接移植过去。
+
+
+
+
+\pagepart{附录　证书与复核}{26}{如何从整数表重建矩阵}
+\key{插入侧}
+\texttt{base/complete.json} 只为 (F) 提供数据，分母 $10^{15}$。字段 \texttt{scalar} 给 $a_*$，\texttt{cost} 给 $c_m=2^{-m}\mathrm{cost}_m/10^{15}$（$0\le m\le18$），其后 $c_m=6\cdot2^{-m}$。\texttt{w} 首项给 $p_*$，余项给 $v_j$。\texttt{pair} 的 $120$ 条 $(t,j,l,c)$ 给 $M_{t,jl}=M_{t,lj}$，\texttt{aux} 的 $221$ 条 $(r,j,c)$ 给 $u_{rj}$，未填位置取零。后两列的 $c$ 亦须除分母。旧 \texttt{occ} 和 \texttt{jets} 不参与新 (41)。
+\key{测试侧}
+在 \texttt{check} 目录中，\texttt{single.json} 与 \texttt{joint.json} 各有 $38$ 个 \texttt{occ} 块以及按 $q$ 编号的 \texttt{jets} 块。按 \sref{18} 取序，除以 $10^{22}$ 后原样使用。以 $X=(S_0+R_0)/3,\ Y=(S_0-2R_0)/3$ 重建 (40)。令
+\[
+ M(a,b;p,q;r)=[x^r](1+px)^a(1+qx)^b .
+\]
+置 $S_0=1$，由 $3U'=1+4R_0-3Z,\ 3V'=2-4R_0-6Z$，$W_{ikm}^d$ 的第 $j$ 个系数乘 $3^d$ 等于
+\[
+ 4^j M(d-2j,2j;4,-2;m)\,M(d-m,l;-3,1;k)
+\]
+（$d<m$ 取零）。双边相乘后，固定 $d$ 的公共分母可用 $10^{22}9^d4^{L-d}(L-d)!$。另一路先在 $X,Y,Z$ 中完全展开，再变回 $R_0,S_0$，两次计算比较全部 $360$ 个三体系数及 $232300$ 个四体系数，包括用不到的高阶行。
+\key{正定性}
+将有理约束行化为阶梯形，每一自由列产生一个核向量，清分母后组成 $V$。检查 $V^\mathsf T M V$ 的顺序主子式。各列先除正公因数，主子式符号不变，再做无分数消元。对复向量按坐标的实部和虚部分别求和。下表将标量正主元也计入。
+{\tabsize\begin{center}\setlength\tabcolsep{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+& 各 $J_q$ 阶数 & $O_j,J_q$ 主元 & 质量及角模 & 四体核\\\midrule
+单场 & $55,64,73,82$ &312&25&102\\
+双场 & $65,79,93$ &313&49&95\\\bottomrule
+\end{tabular*}\end{center}}
+最后一列只计 $d\le L$ 的核，另查 $L<d\le37$ 的全部偶次圆盘系数。插入侧的词表与角模分别有 $2109$ 与 $442$ 个正主元。
+\key{插入角模的独立维数核对}
+由 (20) 可先提出 $(a-z)(a-w)(z-w)^2$。余下为 $a-z,a-w$ 的对称多项式，可用和与积生成。再令 $A^2B^{d-2}$ 的系数为零。所得基与直接对 (20) 求核的结果在 $d\le46$ 的每一阶都相符。两种展开的最低非零次数均为五。
+
+
+
+\pagepart{附录　证书与复核}{27}{结论、复算与尚待审阅之处}
+\key{数值分解}
+从 (35) 得 $\rho=0.9761209057\ldots$。投影比例贡献 $0.011533\ldots$，测试场余量另给 $0.030064\ldots$。两者之和大于 $0.0415$。为使下界容易核对，可把 (5) 的最后一步分开写为
+\[
+ \begin{aligned}
+ \lambda g &= 0.0415\cdot0.483=0.0200445,\\
+ \lambda(g+\gamma\lambda)&=0.02011166775 .
+ \end{aligned}
+\]
+故即使舍去 $\gamma$ 项，也有 $1/50$。这两个数在整数表和积分误差中都留出了向外取整的余量。
+\begin{center}\tabsize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}\toprule
+版本 & 所用条件与结论类型 & 有序正谱下界\\\midrule
+10.23 & 保留物理输入的形式化条件定理 & $0.00017856$\\
+10.24 & 原相对投影与两次 $0.12$ & $0.00027$\\
+10.24 & 使用原单场的再碰撞项 & $0.00028098456821484375$\\
+10.25 & 受限逆与新单场，条件推论 & $0.0200445$\\
+10.25 & 保留再碰撞项，条件推论 & $0.02011166775$\\\bottomrule
+\end{tabular*}\end{center}
+\key{如何复算}
+解压后在含有 \texttt{base} 和 \texttt{check} 的目录运行
+\[
+ \text{\texttt{python3 -I -B -S check/run.py}}
+\]
+仅需 Python 标准库。先重放前一版的有限检验，再独立展开高阶系数、检查新矩阵、截断常数及 (35)。判定只用整数与有理数。指数的下界取零至 $120$ 阶泰勒和，上界用首个遗漏项及其后项比控制。数值搜索只用于选表。
+\key{证据边界}
+定理 1 的抽象推论只依赖明列的 (S)、(F)、(J)。正文给出了三项输入的解析推导。程序检验有限矩阵、若干坐标恒等式和常数，不会检验无限求和、换序、周期相位或这些矩阵是否准确表达物理场。可优先复阅 \sref{08} 的换轴、\sref{12} 的重数、\sref{18} 的收缩顺序及 \sref{20} 的体积因素。
+\vfill
+\note{本稿没有修改或运行 Lean。这里的改进是解析研究结果。与单接触的正谱、三对碰撞的一致下界、费米模型及高亏格问题均须分别陈述。}
+
+
+
+\pagepart{附录　第二组联合平方}{28}{保留九个百分点的相对投影}
+另一组联合平方给出更大的交叉项系数。它也可以单独配合 \sref{24} 的旧投影推论，交叉检查 $1/50$。沿用同一份 (F) 与单场证书，仅替换双场矩阵。
+\key{参数与有限检验}
+取 \texttt{check/angle.json}。在 (41) 中用 $q=2,3,4$，$I=7,\ L=18$，以及
+\[
+ \begin{gathered}
+ c_u=0.9981,\quad c_f=1.3645,\quad \chi'=1.03946,\\
+ b=0.996,\quad\varepsilon=1.6\cdot10^{-6},\quad\omega=10^{-9}.
+ \end{gathered}
+\]
+三个 $J_q$ 的阶数为 $82,98,114$。按 \sref{26} 的方法，输入矩阵、质量及角模、四体核的正主元数分别为 $370,49,124$。球积分给 $P_{18}>0.866$，故取 $C=730$。在 (43) 中，$u,D$ 的系数为 $0.000724999,0.00357$，$f$ 扣除额为 $1.365084$。于是得到 (J) 的第二组参数 $(\chi',\sigma')=(1.03946,0.0007)$。
+\key{沿原来的投影方向}
+令 $\rho'=\zeta/(\chi')^2$。精确计算给出
+\[
+ 0.91(\chi')^2-\zeta=0.000072526561>0,\qquad
+ \|P_{\ker R}y\|^2\ge(1-\rho')\|y\|^2\ge0.09\|y\|^2 .
+\]
+最后一步按 \sref{15} 末段。现在即使丢掉 $\sigma'$ 和 $\gamma$，由 (44) 及 (5) 仍可取 $\delta=0.09\cdot0.483^2=0.02099601$。
+\key{沿受限逆方向}
+因为 $g>\sigma'$，(35) 给出
+\[
+ (1-\rho')g+\rho'\sigma'>0.09g+0.91\sigma'=0.044107 .
+\]
+取 $\lambda'=0.0441$，在第二组 (J) 的条件下，
+\[
+ \boxed{\quad\delta_2\ge0.0441(0.483+0.039\cdot0.0441)
+                  =0.02137614759 .\quad}
+\]
+谱窗 $E=10$ 的充分条件相应为 $t\ge446$，因为 $0.483+446\cdot0.02137614759=10.01676182514$。
+\vfill
+\note{两份双场表各自足以推出 $1/50$，共享插入估计与单场输入。不能把此页的 $\chi'$ 与 \sref{15} 的 $\sigma=0.0308$ 放在同一行使用。}
+\label{last}
+\end{document}
+
+

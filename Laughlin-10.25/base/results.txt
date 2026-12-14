@@ -1,0 +1,29 @@
+PASS coordinate identities and normalizations
+moment 0 0.0000070528426666666666666666667
+moment 1 0.000028211370694878037333333333
+image 0.00388137000876274000388137
+high 0.000011291965550068433147063485
+sum 0.0038926619743128084370284335
+derivative remainder 0.00013080558327883539797410420
+counts [10, 51, 176, 449, 838, 952, 519, 96, 2, 0] peaks [12997, 16008, 16748, 16895, 16969, 16970, 16378, 13515, 702, 0]
+coarse allowance 0.00407344826
+refined allowance 0.004155994360307175
+combined spend 0.00396455802993474584
+slack 0.00010889023006525416
+absolute projection 0.03807677409884570416
+standard bound 0.00027
+strengthened bound 0.00028098456821484375
+PASS manuscript arithmetic
+Gaussian bounds, lattice sums and Gram allowance PASS
+PASS   compatible single contact  .12 mass + .63 double, pivots 12
+joint grams 142
+mass and angular through 24 PASS
+four-body through 13 pivots 58
+local 138 blocks 3093 words 2109 pivots
+cap 0.949193266107529 aux_tail 0.0001513852499960392
+angular 442 pivots
+PASS   three-body coefficients 72 four-body coefficients 11433
+PASS   symmetric basis through d=46, vanishing order 1 dimension 442
+PASS   symmetric basis through d=46, vanishing order 3 dimension 400
+PASS   insertion coefficients 36848
+PASS finite matrices and coefficient checks

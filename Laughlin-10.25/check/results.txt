@@ -1,0 +1,75 @@
+PASS coordinate identities and normalizations
+moment 0 0.0000070528426666666666666666667
+moment 1 0.000028211370694878037333333333
+image 0.00388137000876274000388137
+high 0.000011291965550068433147063485
+sum 0.0038926619743128084370284335
+derivative remainder 0.00013080558327883539797410420
+counts [10, 51, 176, 449, 838, 952, 519, 96, 2, 0] peaks [12997, 16008, 16748, 16895, 16969, 16970, 16378, 13515, 702, 0]
+coarse allowance 0.00407344826
+refined allowance 0.004155994360307175
+combined spend 0.00396455802993474584
+slack 0.00010889023006525416
+absolute projection 0.03807677409884570416
+standard bound 0.00027
+strengthened bound 0.00028098456821484375
+PASS manuscript arithmetic
+Gaussian bounds, lattice sums and Gram allowance PASS
+PASS   compatible single contact  .12 mass + .63 double, pivots 12
+joint grams 142
+mass and angular through 24 PASS
+four-body through 13 pivots 58
+local 138 blocks 3093 words 2109 pivots
+cap 0.949193266107529 aux_tail 0.0001513852499960392
+angular 442 pivots
+PASS   three-body coefficients 72 four-body coefficients 11433
+PASS   symmetric basis through d=46, vanishing order 1 dimension 442
+PASS   symmetric basis through d=46, vanishing order 3 dimension 400
+PASS   insertion coefficients 36848
+PASS finite matrices and coefficient checks
+--- 10.25 ---
+single.json f2efcb054acf0ecc14e69e2420ff463ac730215b616c65f99aded7ed16a7513a
+joint.json 47ac79d11e4df6a4fb9e55919f438cdf3a35e2094468eb72652ee01846e4ed5a
+angle.json 38e4116a4b565d2d2587a76599ccf2ec565b79a4089ca4131913a21f5f20cff8
+PASS independent polynomial expansions 360 232300
+P21 lower 0.6824665163210589175316105
+P16 lower 0.9395249617151053744604100
+P18 lower 0.8664251659143495943207480
+Verifying single.json with I = 8 L = 21
+  jet 2 size 55 PASS
+  jet 3 size 64 PASS
+  jet 4 size 73 PASS
+  jet 5 size 82 PASS
+  mass, modes, disk beyond L PASS
+  pivots (input, mass + modes, four-body) 312 25 102 PASS
+Verifying joint.json with I = 6 L = 16
+  jet 2 size 65 PASS
+  jet 3 size 79 PASS
+  jet 4 size 93 PASS
+  mass, modes, disk beyond L PASS
+  pivots (input, mass + modes, four-body) 313 49 95 PASS
+gs 0.483256999
+ds 0.03927
+gj 0.030820999
+dj 0.00357
+fj 1.366636
+rho 0.9761209057466853881625987
+relative term 0.01153360252435095751746483
+extra term 0.03006452389699790995540804
+total 0.04159812642134886747287287
+lambda 0.0415
+g lambda 0.0200445
+with recollision 0.02011166775
+--- second joint test ---
+Verifying angle.json with I = 7 L = 18
+  jet 2 size 82 PASS
+  jet 3 size 98 PASS
+  jet 4 size 114 PASS
+  mass, modes, disk beyond L PASS
+  pivots (input, mass + modes, four-body) 370 49 124 PASS
+rho2 0.9099328754292304331165701
+angle term 0.09006712457076956688342989
+relative only 0.02099601
+second lambda 0.0441
+second bound 0.02137614759
+PASS all 10.25 finite checks
