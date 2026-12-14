@@ -1,5 +1,10 @@
 # Constrained Right Inverse and Spectral Gap for Ordered Double Collisions on Flat Magnetic Tori (v10.25)
 
+[![DOI](https://zenodo.org/badge/github/1496295285.svg)](https://doi.org/10.5281/zenodo.25191636)
+
+- **Concept DOI (all versions)**: https://doi.org/10.5281/zenodo.25191636
+- **Version 10.25.0 DOI**: https://doi.org/10.5281/zenodo.25191637
+
 Analytic research manuscript (`Laughlin-10.25.pdf` / `Laughlin-10.25.tex`) and zero-dependency exact integer/rational verification certificates for:
 1. A strengthened **single-contact lower bound (S)** on arbitrary positively oriented flat magnetic tori ($\min_{\lambda \ne 0} |\lambda| \ge 10$), arbitrary magnetic twist phases $|\alpha| = |\beta| = 1$, and arbitrary excess magnetic flux $M = 2n + p$ ($p \in \mathbb{Z}_{\ge 0}$):
    $$\|A_j^* u\|^2 \ge 0.483\,\|u\|^2 + 0.039\,Q(u)$$

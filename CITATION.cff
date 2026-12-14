@@ -4,6 +4,7 @@ type: software
 title: "Constrained Right Inverse and Spectral Gap for Ordered Double Collisions on Flat Magnetic Tori (v10.25)"
 version: "10.25.0"
 date-released: "2026-12-14"
+doi: "10.5281/zenodo.25191636"
 authors:
   - alias: "spqlife"
 repository-code: "https://github.com/spqlife/laughlin-double-collision-gap"
